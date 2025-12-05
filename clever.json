@@ -1,0 +1,9 @@
+{
+  "type": "node",
+  "name": "btq-online",
+  "instances": 1,
+  "minInstances": 1,
+  "env": {
+    "PORT": "8080"
+  }
+}

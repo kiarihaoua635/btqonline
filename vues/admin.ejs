@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin</title>
+</head>
+<body class="home" style="background: linear-gradient(to right, #7074f9, #aea9f4); font-family: 'Poppins', sans-serif; display: flex;  align-items: center; height: 100vh; margin: 0" >
+<h1 style="color:#6668ac; margin-right:15px">Page d'authentification</h1>
+     <div class="welcome-box" style="text-align: center; background: white; padding: 40px; border-raduis: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); max-width: 400px; width: 90%">
+        
+        <h2 style="font-size: 24px; color: #7094f0; margin-bottom: 20px;">Connexion Administrateur</h2>
+
+        <% if (message) { %>
+
+            <p style="color: red;"><%=message%></p>
+
+        <% } %>  
+
+        <form action="/admin/admin" method="post">
+
+           <input type="text" name="pseudo" placeholder="Nom d'utilisateur" required style="padding: 10px; width: 90%;border: 1px solid #361cc8; border-raduis:8px; margin-bottom: 15px; font-size: 16px"><br><br>
+           <input type="password" name="motdepasse" required style="padding: 10px; width: 90%; border: 1px solid #361cc8; border-raduis:8px; margin-bottom: 15px; font-size: 16px"><br><br>
+           <button type="submit" class="btn" style="display: inline-block; background: #5277ef; color: white; text-decoration: none; padding: 12px 20px; border-raduis: 30px; font-weight: bold; border: none; cursor: pointer;">Se connecter</button>
+
+        </form>
+        
+     </div>
+
+</body>
+</html>

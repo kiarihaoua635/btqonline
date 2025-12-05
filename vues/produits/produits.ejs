@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Listes des Produits</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* -------- NAVBAR -------- */
+      header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(to right, #48085f, #bd55bd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+nav {
+    position: relative;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    transition: max-height 0.3s ease-in-out;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #48085f;
+    font-weight: 500;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+nav ul li a:hover {
+    color: #bd55bd;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Responsive pour petit écran */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    nav ul {
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        max-height: 0;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        border-radius: 8px;
+    }
+    nav ul.show {
+        max-height: 500px; /* assez grand pour voir tous les liens */
+    }
+}
+
+        /* -------- MAIN CONTENT -------- */
+        main {
+            flex: 1;
+            padding: 100px 20px 20px 20px; /* space for fixed navbar */
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            display: block;
+            margin: 0 auto 20px auto;
+            background: linear-gradient(to right, #e487e4, #48085f); 
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 10px;
+        }
+
+        .card a{
+            text-decoration: none;
+             background: linear-gradient(to right, #fca6f6, #68eb9c); 
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background:linear-gradient(to right, #552873, #a068f4);  
+            color: white;
+        }
+
+        .btn-delete {
+            background:linear-gradient(to right, #fc5f5f, #9b0817); 
+            color: white;
+        }
+
+        .tb {
+             font-size: 15px;
+    font-weight: bold;
+    background: linear-gradient(to right,  #fcb5fc,#48085f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+        }
+
+        .commander:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* -------- FOOTER -------- */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 10px;
+            color: #bd55bd;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            font-size: 14px;
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+    <div class="logo">BtqOnline</div>
+    <nav>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul id="nav-links">
+            <li><a href="/client/client"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="/admin/admin_produits"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#"><i class="fas fa-users"></i> Clients</a></li>
+            <li><a href="#"><i class="fas fa-user-shield"></i> Admin</a></li>
+            <li><a href="/acceuil/app/logout"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+        </ul>
+    </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="tb">
+           <h1>Nos produits</h1>
+
+        </div>
+          <button class="btn_ad" style=" display: block;
+            margin: 0 auto 20px auto;
+            background: linear-gradient(to right, #e487e4, #48085f); 
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;">
+        <a href="/produit/add" style="text-decoration: none;">+ Ajouter un produit </a>
+          </button>
+        <div class="container">
+            <% result.forEach(prod => { %>
+                <div class="card">
+                    <img src="<%= prod.imageURL %>" alt="<%= prod.nom %>">
+                    <h2><%= prod.nom %></h2>
+                    <p><%= prod.description %></p>
+                    <p class="price"><%= prod.prix %> FCFA</p>
+                    <div class="commander">
+                        <a href="/produit/commande/<%= prod.id %>" class="btn-add">
+                            Commander via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>À propos</h3>
+                <p>Notre boutique en ligne vous offre des produits de qualité au meilleur prix.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email : kiarihaoua635@gmail.com</p>
+                <p>Tél : +229 90 98 59 74</p>
+            </div>
+            <div class="footer-section">
+                <h3>Suivez-nous</h3>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a><br>
+                <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a><br>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Ma Boutique - Tous droits réservés
+        </div>
+    </footer>
+
+</body>
+</html>
